@@ -1,0 +1,17 @@
+name: fetch-assets
+on: push
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p img
+          for id in 1598049025533-dbd5c11c2462 1601436423581-9c59173e52d4 1729514256038-c489695f4d79 1723466998040-78d7e2ef6d72 1726771517475-e7acdd34cd8a 1573555657105-47a0bb37c3ea 1615485925873-7ecbbe90a866 1626697556426-8a55a8af4999 1686721635283-70e6344183e1 1641718111847-7e509a4dd208 1509912760195-4f6cfd8cce2c 1729796350013-ebb27f079c76; do
+            curl -sSL -o img/$id.jpg "https://images.unsplash.com/photo-$id?w=2400&q=85&fm=jpg"
+          done
+          ls -la img
+          git config user.name "fetch-bot"; git config user.email "fetch-bot@users.noreply.github.com"
+          git add img && git commit -m "fetched images [skip ci]" && git push
